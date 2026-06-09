@@ -5,6 +5,8 @@
     "license": "Apache-2.0",
     "require": {
         "php": ">=8.3",
+        "doctrine/doctrine-bundle": "^2.13",
+        "doctrine/orm": "^3.6",
         "sapl/sapl-php": "@dev",
         "symfony/console": "^7.3",
         "symfony/dotenv": "^7.3",

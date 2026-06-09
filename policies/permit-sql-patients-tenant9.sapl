@@ -1,0 +1,12 @@
+policy "permit-sql-patients-tenant9"
+permit
+  action == "readSqlPatients";
+  resource == "patients";
+  subject == "clinician2";
+obligation
+  {
+    "type": "sql:queryRewriting",
+    "criteria": [
+      { "column": "tenant_id", "op": "=", "value": 9 }
+    ]
+  }
