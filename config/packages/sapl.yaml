@@ -1,0 +1,3 @@
+sapl:
+    pdp:
+        base_url: '%env(SAPL_PDP_BASE_URL)%'

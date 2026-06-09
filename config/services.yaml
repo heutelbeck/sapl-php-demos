@@ -1,0 +1,24 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Kernel.php'
+
+    App\Controller\:
+        resource: '../src/Controller/'
+        tags: ['controller.service_arguments']
+
+    App\Service\AuditLog:
+        arguments:
+            $cacheDir: '%kernel.cache_dir%'
+
+    # The enforcement attributes evaluate their expressions through this instance;
+    # registering the bearer-token function lets `secrets` carry the raw JWT.
+    Symfony\Component\ExpressionLanguage\ExpressionLanguage:
+        arguments:
+            $cache: null
+            $providers: ['@App\Expression\SubscriptionExpressionFunctions']
