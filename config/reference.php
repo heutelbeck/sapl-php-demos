@@ -1231,6 +1231,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     },
  * }
  * @psalm-type SaplConfig = array{
+ *     transactional?: bool|Param, // Default: false
  *     pdp?: array{
  *         base_url?: scalar|Param|null,
  *         token?: scalar|Param|null, // Default: null
