@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use const PHP_EOL;
+
 /**
  * A file-backed audit log. PHP serves each request in a fresh process, so an
  * in-memory log would not survive between the request that records an entry and a
@@ -25,7 +27,7 @@ final class AuditLog
      */
     public function record(array $entry): void
     {
-        file_put_contents($this->file, json_encode($entry, JSON_THROW_ON_ERROR).\PHP_EOL, FILE_APPEND | LOCK_EX);
+        file_put_contents($this->file, json_encode($entry, JSON_THROW_ON_ERROR).PHP_EOL, FILE_APPEND | LOCK_EX);
     }
 
     /**

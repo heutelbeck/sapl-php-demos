@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Constraint;
 
 use App\Service\AuditLog;
-use Sapl\Pep\Constraints\Consumer;
 use Sapl\Pep\Constraints\ConstraintGuards;
 use Sapl\Pep\Constraints\ConstraintHandlerProvider;
+use Sapl\Pep\Constraints\Consumer;
 use Sapl\Pep\Constraints\ScopedHandler;
 use Sapl\Pep\Constraints\SignalKind;
 
